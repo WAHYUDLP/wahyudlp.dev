@@ -377,6 +377,7 @@ class PortfolioSeeder extends Seeder
                 'github_url' => null,
                 'cover' => '/projects/nutrinusa/analisis-konsumsi.jpg',
                 'gallery' => [
+                    '/projects/nutrinusa/hasil-gizi-full.png',
                     '/projects/nutrinusa/detail-gizi-tkpi.png',
                     '/projects/nutrinusa/riwayat-foto.png',
                     '/projects/nutrinusa/tentang-data.png',
