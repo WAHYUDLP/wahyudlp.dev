@@ -1,0 +1,167 @@
+import { useEffect, useState } from 'react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import api from '../../api/client';
+
+const EMPTY = { role: '', organization: '', period: '', description: '', sort_order: 0 };
+
+export default function ExperiencesPage() {
+  const [items, setItems] = useState([]);
+  const [form, setForm] = useState(EMPTY);
+  const [editingId, setEditingId] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  const load = async () => {
+    const { data } = await api.get('/admin/experiences');
+    setItems(data.data || []);
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      if (editingId) {
+        await api.put(`/admin/experiences/${editingId}`, form);
+      } else {
+        await api.post('/admin/experiences', form);
+      }
+      setForm(EMPTY);
+      setEditingId(null);
+      await load();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleEdit = (item) => {
+    setEditingId(item.id);
+    setForm({
+      role: item.role,
+      organization: item.organization,
+      period: item.period,
+      description: item.description,
+      sort_order: item.sort_order ?? 0,
+    });
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this experience entry?')) return;
+    await api.delete(`/admin/experiences/${id}`);
+    setItems((prev) => prev.filter((x) => x.id !== id));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold">Experiences</h1>
+        <p className="mt-1 text-sm text-muted">Manage work, internship, and lab assistant history.</p>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-3 rounded-lg border border-line bg-surface p-5 dark:border-line-dark dark:bg-ink-surface"
+      >
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <input
+            type="text"
+            required
+            placeholder="Role / Position"
+            value={form.role}
+            onChange={(e) => setForm({ ...form, role: e.target.value })}
+            className="rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+          />
+          <input
+            type="text"
+            required
+            placeholder="Organization"
+            value={form.organization}
+            onChange={(e) => setForm({ ...form, organization: e.target.value })}
+            className="rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+          />
+          <input
+            type="text"
+            required
+            placeholder="Period (e.g. Sep 2025 - Dec 2025)"
+            value={form.period}
+            onChange={(e) => setForm({ ...form, period: e.target.value })}
+            className="rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+          />
+        </div>
+
+        <textarea
+          required
+          rows={3}
+          placeholder="Description of responsibilities & impact"
+          value={form.description}
+          onChange={(e) => setForm({ ...form, description: e.target.value })}
+          className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+        />
+
+        <div className="flex items-center justify-between">
+          <input
+            type="number"
+            min={0}
+            value={form.sort_order}
+            onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })}
+            className="w-24 rounded-md border border-line bg-paper px-3 py-1.5 text-sm dark:border-line-dark dark:bg-ink"
+          />
+          <div className="flex gap-2">
+            {editingId && (
+              <button
+                type="button"
+                onClick={() => { setEditingId(null); setForm(EMPTY); }}
+                className="rounded-md border border-line px-3 py-2 text-xs dark:border-line-dark"
+              >
+                Cancel
+              </button>
+            )}
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-1 rounded-md bg-accent px-4 py-2 text-xs font-semibold text-white hover:bg-accent-hover"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              {editingId ? 'Update Experience' : 'Add Experience'}
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div className="space-y-3">
+        {items.map((item) => (
+          <div
+            key={item.id}
+            className="flex flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-5 dark:border-line-dark dark:bg-ink-surface sm:flex-row"
+          >
+            <div>
+              <h3 className="font-display text-base font-bold">{item.role}</h3>
+              <p className="font-mono text-xs text-muted">
+                {item.organization} · {item.period}
+              </p>
+              <p className="mt-2 text-sm text-muted dark:text-muted-dark">{item.description}</p>
+            </div>
+            <div className="flex shrink-0 items-start gap-1">
+              <button
+                type="button"
+                onClick={() => handleEdit(item)}
+                className="rounded border border-line p-2 text-muted hover:text-ink dark:border-line-dark"
+              >
+                <Pencil className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDelete(item.id)}
+                className="rounded border border-line p-2 text-muted hover:text-red-600 dark:border-line-dark"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

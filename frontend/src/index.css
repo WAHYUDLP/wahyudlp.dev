@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Consistent wide editorial container */
+.layout-wrap {
+  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14;
+}
+
+/* Architectural subtle warm drafting grid */
+.bg-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .bg-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(250, 248, 245, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 248, 245, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Editorial Markdown styling for Project Case Studies */
+.markdown-body {
+  @apply text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300 space-y-4;
+}
+.markdown-body h1 {
+  @apply font-display text-2xl font-bold text-zinc-900 dark:text-zinc-50 mt-6 mb-2;
+}
+.markdown-body h2 {
+  @apply font-display text-xl font-bold text-zinc-900 dark:text-zinc-50 mt-6 mb-2 pb-2 border-b border-line dark:border-line-dark;
+}
+.markdown-body h3 {
+  @apply font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mt-5 mb-1.5;
+}
+.markdown-body ul {
+  @apply list-disc pl-5 space-y-1.5;
+}
+.markdown-body ol {
+  @apply list-decimal pl-5 space-y-1.5;
+}
+.markdown-body code {
+  @apply font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100;
+}
+.markdown-body pre {
+  @apply p-4 rounded-lg bg-zinc-900 text-zinc-100 overflow-x-auto border border-line-dark;
+}
+.markdown-body pre code {
+  @apply bg-transparent p-0 text-zinc-100;
+}
+.markdown-body a {
+  @apply text-accent dark:text-accent-dark underline underline-offset-4 hover:opacity-80;
+}
+.markdown-body blockquote {
+  @apply border-l-2 border-accent pl-4 italic text-zinc-600 dark:text-zinc-400;
+}

@@ -1,0 +1,78 @@
+# Simpan di VPS sebagai: /etc/nginx/sites-available/portfolio
+# Lalu aktifkan: sudo ln -s /etc/nginx/sites-available/portfolio /etc/nginx/sites-enabled/
+# Ganti `domainkamu.com`, `/var/www/portfolio-baru`, dan versi socket `php8.3-fpm.sock` sesuai VPS Anda.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name domainkamu.com www.domainkamu.com;
+
+    # Batas upload video demo (sinkronkan dengan php-fpm-uploads.ini & .env MAX_VIDEO_UPLOAD_KB)
+    client_max_body_size 110M;
+
+    # Frontend React static build
+    root /var/www/portfolio-baru/frontend/dist;
+    index index.html;
+
+    # Kompresi Gzip
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+    # Security headers dasar
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Media upload Laravel (gambar, galeri, video MP4/WebM, CV PDF)
+    location ^~ /storage/ {
+        alias /var/www/portfolio-baru/backend/storage/app/public/;
+        access_log off;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        # Penting agar video MP4/WebM bisa di-seek (scrubbing) di browser
+        add_header Accept-Ranges bytes;
+        try_files $uri =404;
+    }
+
+    # Laravel REST API
+    location ^~ /api {
+        root /var/www/portfolio-baru/backend/public;
+        try_files $uri $uri/ /index.php?$query_string;
+
+        location ~ \.php$ {
+            include snippets/fastcgi-php.conf;
+            fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+            fastcgi_param SCRIPT_FILENAME /var/www/portfolio-baru/backend/public/index.php;
+            fastcgi_read_timeout 300;
+            include fastcgi_params;
+        }
+    }
+
+    # Laravel healthcheck endpoint (/up)
+    location = /up {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME /var/www/portfolio-baru/backend/public/index.php;
+        include fastcgi_params;
+    }
+
+    # Cache jangka panjang untuk aset hashed Vite
+    location ~* \.(js|css|png|jpg|jpeg|webp|svg|ico|woff2?)$ {
+        expires 30d;
+        access_log off;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    # SPA fallback untuk React Router (/projects/:slug, /admin/*)
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Blokir akses ke file sensitif
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}

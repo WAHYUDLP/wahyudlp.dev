@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="TrendGuard End-to-End MLOps Architecture for YouTube Phishing Detection">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E7E2D8" stroke-width="0.8" opacity="0.65"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#78716C"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C84B31"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#141413" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="675" fill="#FAF8F5"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+
+  <!-- Outer Editorial Frame -->
+  <rect x="28" y="28" width="1144" height="619" rx="16" fill="none" stroke="#E7E2D8" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(64, 62)">
+    <rect x="0" y="0" width="236" height="26" rx="13" fill="#FFFFFF" stroke="#E7E2D8" stroke-width="1"/>
+    <circle cx="14" cy="13" r="4" fill="#C84B31"/>
+    <text x="26" y="17" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#57534E" letter-spacing="0.8">END-TO-END MLOPS SYSTEM</text>
+
+    <text x="0" y="62" font-family="'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#141413" letter-spacing="-0.6">TrendGuard — Automated NLP Threat Pipeline</text>
+    <text x="0" y="88" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" fill="#57534E">Hybrid DistilBERT + VirusTotal detection across Indonesia's Top 10 trending YouTube videos</text>
+
+    <!-- Metric Pill Top Right -->
+    <g transform="translate(814, 14)">
+      <rect x="0" y="0" width="258" height="68" rx="12" fill="#FFFFFF" stroke="#E7E2D8" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <text x="18" y="25" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#78716C" letter-spacing="0.8">PRODUCTION METRICS</text>
+      <text x="18" y="52" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="22" font-weight="700" fill="#C84B31">0.91 F1</text>
+      <text x="108" y="51" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#57534E">· 3x API Replicas</text>
+    </g>
+  </g>
+
+  <!-- MLOps Automation Wrapper Box -->
+  <g transform="translate(64, 190)">
+    <rect x="0" y="0" width="1072" height="352" rx="16" fill="#FFFFFF" fill-opacity="0.72" stroke="#C84B31" stroke-width="1.4" stroke-dasharray="7 5"/>
+
+    <!-- Wrapper Label -->
+    <rect x="22" y="-14" width="440" height="28" rx="14" fill="#FAF8F5" stroke="#C84B31" stroke-width="1.2"/>
+    <text x="38" y="4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#C84B31" letter-spacing="0.5">DOCKER COMPOSE + GITHUB ACTIONS CONTINUOUS TRAINING</text>
+
+    <!-- STAGE 1: Ingestion & DVC -->
+    <g transform="translate(26, 42)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="176" height="196" rx="12" fill="#FFFFFF" stroke="#E7E2D8" stroke-width="1.2"/>
+      <rect x="0" y="0" width="176" height="32" rx="12" fill="#F4F0E8"/>
+      <rect x="0" y="20" width="176" height="12" fill="#F4F0E8"/>
+      <text x="14" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#78716C">01 · INGESTION</text>
+
+      <text x="14" y="58" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="15.5" font-weight="700" fill="#141413">YouTube Data API</text>
+      <text x="14" y="82" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Scrapes Indonesia's</text>
+      <text x="14" y="99" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#141413">Top 10 ID Trending</text>
+      <text x="14" y="116" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">versioned via DVC/MinIO.</text>
+
+      <rect x="14" y="148" width="148" height="32" rx="7" fill="#FAF8F5" stroke="#E7E2D8"/>
+      <text x="24" y="168" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#141413">3k–5k comments/d</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="202" y1="140" x2="234" y2="140" stroke="#78716C" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- STAGE 2: Threat Intel + Preprocessing -->
+    <g transform="translate(238, 42)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="176" height="196" rx="12" fill="#FFFFFF" stroke="#E7E2D8" stroke-width="1.2"/>
+      <rect x="0" y="0" width="176" height="32" rx="12" fill="#F4F0E8"/>
+      <rect x="0" y="20" width="176" height="12" fill="#F4F0E8"/>
+      <text x="14" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#78716C">02 · ENRICHMENT</text>
+
+      <text x="14" y="58" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="15.5" font-weight="700" fill="#141413">VirusTotal + Clean</text>
+      <text x="14" y="82" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Normalizes Indonesian</text>
+      <text x="14" y="99" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">slang &amp; checks URL</text>
+      <text x="14" y="116" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">reputation in real time.</text>
+
+      <rect x="14" y="148" width="148" height="32" rx="7" fill="#FAF8F5" stroke="#E7E2D8"/>
+      <text x="24" y="168" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#57534E">Threat Intel API</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="414" y1="140" x2="446" y2="140" stroke="#C84B31" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+    <!-- STAGE 3: DistilBERT + MLflow (Highlighted) -->
+    <g transform="translate(450, 42)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="184" height="196" rx="12" fill="#FFFFFF" stroke="#C84B31" stroke-width="1.8"/>
+      <rect x="0" y="0" width="184" height="32" rx="12" fill="#C84B31"/>
+      <rect x="0" y="20" width="184" height="12" fill="#C84B31"/>
+      <text x="14" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">03 · TRAIN &amp; REGISTRY</text>
+
+      <text x="14" y="58" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="15.5" font-weight="700" fill="#141413">DistilBERT + MLflow</text>
+      <text x="14" y="82" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Fine-tuned Transformer</text>
+      <text x="14" y="99" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">tracked &amp; promoted to</text>
+      <text x="14" y="116" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Production Registry.</text>
+
+      <rect x="14" y="148" width="156" height="32" rx="7" fill="#FDF2EF" stroke="#E8B9AE"/>
+      <text x="24" y="168" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#C84B31">PyTorch · 0.91 F1</text>
+    </g>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="634" y1="140" x2="666" y2="140" stroke="#C84B31" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+    <!-- STAGE 4: Serving & Scaling -->
+    <g transform="translate(670, 42)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="176" height="196" rx="12" fill="#FFFFFF" stroke="#E7E2D8" stroke-width="1.2"/>
+      <rect x="0" y="0" width="176" height="32" rx="12" fill="#F4F0E8"/>
+      <rect x="0" y="20" width="176" height="12" fill="#F4F0E8"/>
+      <text x="14" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#78716C">04 · SERVING</text>
+
+      <text x="14" y="58" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="15.5" font-weight="700" fill="#141413">Nginx + 3x API</text>
+      <text x="14" y="82" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Horizontally scaled</text>
+      <text x="14" y="99" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">MLflow REST API</text>
+      <text x="14" y="116" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">serving DANGER/SAFE.</text>
+
+      <rect x="14" y="148" width="148" height="32" rx="7" fill="#FAF8F5" stroke="#E7E2D8"/>
+      <text x="24" y="168" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#57534E">POST /invocations</text>
+    </g>
+
+    <!-- Arrow 4 -> 5 -->
+    <line x1="846" y1="140" x2="878" y2="140" stroke="#78716C" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- STAGE 5: Observability & CT Trigger -->
+    <g transform="translate(882, 42)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="164" height="196" rx="12" fill="#141413" stroke="#141413" stroke-width="1.2"/>
+      <rect x="0" y="0" width="164" height="32" rx="12" fill="#23211E"/>
+      <rect x="0" y="20" width="164" height="12" fill="#23211E"/>
+      <text x="14" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#E26A4F">05 · OBSERVABILITY</text>
+
+      <text x="14" y="58" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="15.5" font-weight="700" fill="#FAF8F5">Grafana + Alerts</text>
+      <text x="14" y="82" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">Prometheus + cAdvisor</text>
+      <text x="14" y="99" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">monitors latency, RPS,</text>
+      <text x="14" y="116" font-family="Inter, sans-serif" font-size="12.5" fill="#D6D3D1">&amp; P95 confidence drift.</text>
+
+      <rect x="14" y="148" width="136" height="32" rx="7" fill="#23211E" stroke="#3F3B37"/>
+      <text x="20" y="168" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#E26A4F">Auto CT Retrain ↻</text>
+    </g>
+
+    <!-- Continuous Training Feedback Loop Bar -->
+    <g transform="translate(26, 272)">
+      <rect x="0" y="0" width="1020" height="52" rx="10" fill="#FAF8F5" stroke="#E7E2D8" stroke-width="1"/>
+      <text x="20" y="31" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#C84B31">↻ CLOSED-LOOP CT:</text>
+      <text x="172" y="31" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Grafana Drift Alert fires</text>
+      <text x="325" y="31" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#A8A29E">→</text>
+      <text x="348" y="31" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">GitHub Actions (model_decay_alert)</text>
+      <text x="572" y="31" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#A8A29E">→</text>
+      <text x="595" y="31" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">Automated Retraining &amp; Evaluation</text>
+      <text x="815" y="31" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#A8A29E">→</text>
+      <text x="838" y="31" font-family="Inter, sans-serif" font-size="12.5" fill="#57534E">MLflow Promotion</text>
+    </g>
+  </g>
+
+  <!-- Footer Metadata Strip -->
+  <g transform="translate(64, 574)">
+    <line x1="0" y1="0" x2="1072" y2="0" stroke="#E7E2D8" stroke-width="1"/>
+    <text x="0" y="32" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#78716C">STACK: DistilBERT · VirusTotal API · DVC · MinIO · MLflow · Docker Compose · Nginx · Prometheus · Grafana · GitHub Actions</text>
+    <text x="1072" y="32" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#78716C">WAHYU DWI LAKSANA PUTRI · 2026</text>
+  </g>
+</svg>
