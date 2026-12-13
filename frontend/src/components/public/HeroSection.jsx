@@ -58,6 +58,10 @@ export default function HeroSection({ settings, projects = [], writingCount = 0 
               <img
                 src={profilePhoto}
                 alt={fullName}
+                width={56}
+                height={56}
+                fetchPriority="high"
+                decoding="async"
                 className="h-14 w-14 rounded-xl border border-line object-cover shadow-sm dark:border-line-dark"
               />
               <div>
@@ -188,6 +192,8 @@ export default function HeroSection({ settings, projects = [], writingCount = 0 
                           <img
                             src={resolveMediaUrl(activeProject.cover_image_url || activeProject.cover_image)}
                             alt={activeProject.title}
+                            fetchPriority="high"
+                            decoding="async"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         ) : (

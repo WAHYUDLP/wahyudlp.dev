@@ -122,6 +122,8 @@ export default function ProjectsSection({ projects = [] }) {
                     <img
                       src={resolveMediaUrl(spotlightProject.cover_image_url || spotlightProject.cover_image)}
                       alt={spotlightProject.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
@@ -229,6 +231,7 @@ export default function ProjectsSection({ projects = [] }) {
                           src={cover}
                           alt={project.title}
                           loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       ) : (

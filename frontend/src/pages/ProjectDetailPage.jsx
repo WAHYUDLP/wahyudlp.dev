@@ -214,6 +214,7 @@ export default function ProjectDetailPage() {
                     <img
                       src={(allImages[activeImageIdx] || allImages[0]).url}
                       alt={(allImages[activeImageIdx] || allImages[0]).caption}
+                      decoding="async"
                       className="max-h-full max-w-full rounded-md object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                     />
                     <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-md bg-ink/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
@@ -241,6 +242,7 @@ export default function ProjectDetailPage() {
                               src={img.url}
                               alt={img.caption}
                               loading="lazy"
+                              decoding="async"
                               className="aspect-[16/10] w-full rounded object-cover"
                             />
                           </button>

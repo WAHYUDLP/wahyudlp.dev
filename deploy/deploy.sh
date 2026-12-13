@@ -28,4 +28,10 @@ npm run build
 rm -rf "$APP_DIR/backend/public/assets" "$APP_DIR/backend/public/projects" "$APP_DIR/backend/public/index.html"
 cp -a "$APP_DIR/frontend/dist/." "$APP_DIR/backend/public/"
 
+# Sinkronkan versi gambar terkompresi ke Laravel storage (tanpa menghapus upload manual admin)
+mkdir -p "$APP_DIR/backend/storage/app/public/projects" "$APP_DIR/backend/storage/app/public/portfolio"
+cp -a "$APP_DIR/frontend/public/projects/." "$APP_DIR/backend/storage/app/public/projects/"
+[ -f "$APP_DIR/frontend/public/Profil.JPG" ] && cp -f "$APP_DIR/frontend/public/Profil.JPG" "$APP_DIR/backend/storage/app/public/portfolio/Profil.JPG"
+[ -f "$APP_DIR/frontend/public/Profil.JPG" ] && cp -f "$APP_DIR/frontend/public/Profil.JPG" "$APP_DIR/backend/storage/app/public/Profil.JPG"
+
 echo "==> Deploy selesai!"
