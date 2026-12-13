@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SmartImage from '../common/SmartImage';
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -55,14 +56,16 @@ export default function HeroSection({ settings, projects = [], writingCount = 0 
           >
             {/* Compact Editorial Identity Bar */}
             <div className="mb-5 flex items-center gap-3.5">
-              <img
+              <SmartImage
                 src={profilePhoto}
                 alt={fullName}
                 width={56}
                 height={56}
                 fetchPriority="high"
                 decoding="async"
-                className="h-14 w-14 rounded-xl border border-line object-cover shadow-sm dark:border-line-dark"
+                compact
+                wrapperClassName="h-14 w-14 shrink-0 rounded-xl border border-line shadow-sm dark:border-line-dark"
+                className="h-full w-full object-cover"
               />
               <div>
                 <p className="font-display text-base font-bold text-ink dark:text-paper">
@@ -189,7 +192,7 @@ export default function HeroSection({ settings, projects = [], writingCount = 0 
                         className="group relative block aspect-[16/9] w-full overflow-hidden border-b border-line bg-zinc-100 dark:border-line-dark dark:bg-zinc-900"
                       >
                         {resolveMediaUrl(activeProject.cover_image_url || activeProject.cover_image) ? (
-                          <img
+                          <SmartImage
                             src={resolveMediaUrl(activeProject.cover_image_url || activeProject.cover_image)}
                             alt={activeProject.title}
                             fetchPriority="high"

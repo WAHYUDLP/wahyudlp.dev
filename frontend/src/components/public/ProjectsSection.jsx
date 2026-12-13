@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, ChevronUp, Film, Images, Search, Star } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { resolveMediaUrl } from '../../api/client';
+import SmartImage from '../common/SmartImage';
 
 const INITIAL_GRID_COUNT = 6;
 
@@ -119,7 +120,7 @@ export default function ProjectsSection({ projects = [] }) {
                   className="relative block aspect-[16/10] overflow-hidden border-b border-line bg-zinc-100 dark:border-line-dark dark:bg-zinc-900 lg:col-span-7 lg:aspect-auto lg:border-b-0 lg:border-r"
                 >
                   {resolveMediaUrl(spotlightProject.cover_image_url || spotlightProject.cover_image) ? (
-                    <img
+                    <SmartImage
                       src={resolveMediaUrl(spotlightProject.cover_image_url || spotlightProject.cover_image)}
                       alt={spotlightProject.title}
                       loading="lazy"
@@ -227,7 +228,7 @@ export default function ProjectsSection({ projects = [] }) {
                       className="relative block aspect-[16/10] w-full overflow-hidden border-b border-line bg-zinc-100 dark:border-line-dark dark:bg-zinc-900"
                     >
                       {cover ? (
-                        <img
+                        <SmartImage
                           src={cover}
                           alt={project.title}
                           loading="lazy"

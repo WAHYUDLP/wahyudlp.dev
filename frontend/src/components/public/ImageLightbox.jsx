@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import SmartImage from '../common/SmartImage';
 
 export default function ImageLightbox({ images, activeIndex, onClose, onChangeIndex }) {
   useEffect(() => {
@@ -67,10 +68,12 @@ export default function ImageLightbox({ images, activeIndex, onClose, onChangeIn
         className="max-h-[88vh] max-w-5xl text-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
+        <SmartImage
           src={current.url}
           alt={current.caption || `Preview ${activeIndex + 1}`}
-          className="max-h-[80vh] w-auto rounded-md border border-zinc-800 object-contain"
+          decoding="async"
+          wrapperClassName="flex min-h-[260px] min-w-[280px] items-center justify-center rounded-md border border-zinc-800 bg-zinc-950"
+          className="max-h-[80vh] w-auto object-contain"
         />
         <div className="mt-3 flex items-center justify-between font-mono text-xs text-zinc-400">
           <span>{current.caption || ''}</span>

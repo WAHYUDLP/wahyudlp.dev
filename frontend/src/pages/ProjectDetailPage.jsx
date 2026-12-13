@@ -8,6 +8,7 @@ import Navbar from '../components/public/Navbar';
 import Footer from '../components/public/Footer';
 import VideoPlayer from '../components/public/VideoPlayer';
 import ImageLightbox from '../components/public/ImageLightbox';
+import SmartImage from '../components/common/SmartImage';
 
 const DEMO_LABELS = {
   live: 'Live Demo',
@@ -211,10 +212,11 @@ export default function ProjectDetailPage() {
                     onClick={() => setLightboxIndex(activeImageIdx)}
                     className="group relative flex h-[260px] w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-surface p-3 shadow-sm transition-colors hover:border-zinc-400 dark:border-line-dark dark:bg-ink-surface dark:hover:border-zinc-600 sm:h-[340px]"
                   >
-                    <img
+                    <SmartImage
                       src={(allImages[activeImageIdx] || allImages[0]).url}
                       alt={(allImages[activeImageIdx] || allImages[0]).caption}
                       decoding="async"
+                      wrapperClassName="flex h-full w-full items-center justify-center rounded-md"
                       className="max-h-full max-w-full rounded-md object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                     />
                     <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-md bg-ink/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
@@ -238,12 +240,14 @@ export default function ProjectDetailPage() {
                                 : 'border-line opacity-75 hover:opacity-100 dark:border-line-dark'
                             }`}
                           >
-                            <img
+                            <SmartImage
                               src={img.url}
                               alt={img.caption}
                               loading="lazy"
                               decoding="async"
-                              className="aspect-[16/10] w-full rounded object-cover"
+                              compact
+                              wrapperClassName="aspect-[16/10] w-full rounded"
+                              className="h-full w-full object-cover"
                             />
                           </button>
                         );
