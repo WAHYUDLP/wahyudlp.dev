@@ -34,16 +34,12 @@ const DEMO_TYPES = [
 ];
 
 const CATEGORIES = [
-  'Full-Stack & AI',
-  'AI & Full-Stack',
+  'AI & ML',
   'Web App',
-  'AI Research',
+  'Desktop',
   'Mobile App',
   'UI/UX Design',
   'Infrastructure',
-  'Desktop / Research',
-  'Desktop / Graphics',
-  'Desktop / Game',
 ];
 
 const CASE_STUDY_TEMPLATE = `## Problem & Context
