@@ -93,6 +93,11 @@ class PortfolioApiTest extends TestCase
         $this->getJson('/api/projects/smart-meal-planner')
             ->assertOk()
             ->assertJsonPath('data.title', 'Smart Meal Planner');
+
+        $this->getJson('/api/writings/navigating-blockchain-security-cryptocurrency-era')
+            ->assertOk()
+            ->assertJsonPath('data.publication_type', 'essay')
+            ->assertJsonPath('data.external_url', null);
     }
 
     public function test_admin_can_crud_project_with_cover_gallery_and_video_cleanup(): void

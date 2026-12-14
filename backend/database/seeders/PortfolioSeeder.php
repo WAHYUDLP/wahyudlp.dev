@@ -294,6 +294,7 @@ class PortfolioSeeder extends Seeder
     {
         $writings = [
             [
+                'slug' => 'transformer-late-fusion-indonesian-food-calorie-prediction',
                 'title' => 'Transformer-Based Late Fusion Using Images and Ingredients for Indonesian Food Calorie Prediction',
                 'publication_type' => 'conference',
                 'publisher' => '2nd International Conference on Advances in AI & Machine Learning (AAIML 2027 · IEEE SMCS), Tokyo, Japan',
@@ -301,11 +302,13 @@ class PortfolioSeeder extends Seeder
                 'authors' => 'Wahyu Dwi Laksana Putri*, Yuita Arum Sari, Agus Wahyu Widodo, Achmad Alvian Prasetio',
                 'doi_or_issn' => 'Accepted · Paper ID L4122',
                 'description' => 'Multimodal late-fusion framework combining ViT-B/16 (food images) and XLM-RoBERTa (ingredient text) with an MLP regression head evaluated on 28,283 Indonesian image-recipe pairs mapped to TKPI nutrition references, achieving 78.68 kcal MAE (9.15% PMAE) with Optuna optimization.',
+                'content' => "## Abstract\n\nEstimating caloric intake from Indonesian cuisine presents distinct computer vision challenges due to heterogeneous plating, mixed dishes, and hidden caloric ingredients such as cooking oils and coconut milk. This paper introduces a **multimodal late-fusion architecture** that pairs **ViT-B/16** for visual feature extraction with **XLM-RoBERTa** for Indonesian ingredient text representation, fused through a regularized MLP regression head.\n\n## Key Contributions\n\n- **Dataset Mapping**: Curated and evaluated on **28,283 Indonesian food image-recipe pairs** aligned with Indonesia's official **TKPI 2020 (Tabel Komposisi Pangan Indonesia)** nutritional composition tables.\n- **Multimodal Late Fusion**: Demonstrated that fusing visual cues with structured ingredient semantics significantly reduces calorie estimation error compared to unimodal vision-only baselines.\n- **Hyperparameter Optimization**: Applied **Optuna** systematic search, achieving **78.68 kcal MAE** and **9.15% PMAE** on held-out Indonesian meal samples.\n\n## Publication Status\n\nAccepted for presentation and publication at the **2nd International Conference on Advances in AI & Machine Learning (AAIML 2027 · IEEE SMCS)** in Tokyo, Japan (**Paper ID L4122**).",
                 'published_date' => 'Accepted · Mar 2027',
                 'category' => 'Multimodal AI',
                 'external_url' => 'https://www.aaiml.net',
             ],
             [
+                'slug' => 'navigating-blockchain-security-cryptocurrency-era',
                 'title' => 'Navigating Blockchain Security in the Cryptocurrency Era',
                 'publication_type' => 'essay',
                 'publisher' => 'Academic Essay — Universitas Brawijaya',
@@ -313,11 +316,13 @@ class PortfolioSeeder extends Seeder
                 'authors' => 'Wahyu Dwi Laksana Putri',
                 'doi_or_issn' => null,
                 'description' => 'An analysis of 51% attack vulnerabilities in blockchain networks and how Proof of Stake (PoS) consensus strengthens digital asset security for Gen Z investors.',
+                'content' => "## Overview\n\nAs retail participation in cryptocurrency markets grows—particularly among Gen Z investors—understanding the underlying consensus security of public blockchains has become essential beyond surface-level price speculation.\n\n## Key Themes\n\n- **51% Attack Mechanics**: Examines how concentrated hash power in Proof of Work (PoW) networks can enable double-spending, transaction censorship, and chain reorganization on smaller chains.\n- **Proof of Stake (PoS) Trade-offs**: Evaluates economic slashing penalties and validator staking requirements as deterrents against majority attacks, alongside considerations around stake centralization.\n- **Investor Security Hygiene**: Outlines practical risk-awareness principles for retail participants, including custody models, smart-contract audit awareness, and protocol decentralization metrics.",
                 'published_date' => 'Jan 29, 2024',
                 'category' => 'Fintech & Security',
-                'external_url' => 'https://drive.google.com/file/d/1E0QItY4dQSDND9-zBSlJBwmckssPVsdK/view?usp=drive_link',
+                'external_url' => null,
             ],
             [
+                'slug' => 'iot-blockchain-green-industry-taxation',
                 'title' => 'IoT & Blockchain Innovation for Green Industry Taxation',
                 'publication_type' => 'essay',
                 'publisher' => 'Academic Essay — FILKOM UB',
@@ -325,11 +330,13 @@ class PortfolioSeeder extends Seeder
                 'authors' => 'Wahyu Dwi Laksana Putri',
                 'doi_or_issn' => null,
                 'description' => 'A conceptual architecture combining MQTT-based IoT emission sensors with an immutable blockchain ledger for transparent industrial CO2 taxation.',
+                'content' => "## Overview\n\nCarbon pricing and green industry taxation often struggle with self-reporting bias, delayed audits, and fragmented environmental telemetry. This essay proposes an end-to-end conceptual architecture that pairs automated **IoT emission monitoring** with an **immutable blockchain audit ledger**.\n\n## Proposed Architecture\n\n- **Edge Telemetry Layer**: Industrial smokestack CO2 and particulate sensors publish signed readings over lightweight **MQTT** brokers at fixed intervals.\n- **Tamper-Evident Ledger**: Aggregated emission hashes and periodic summaries are committed to a permissioned blockchain ledger to prevent retroactive tampering.\n- **Automated Tax Calculation**: Smart-contract rules compare verified emission totals against regulatory thresholds to generate transparent, auditable green-tax assessments.",
                 'published_date' => 'Jul 25, 2024',
                 'category' => 'IoT & Environment',
-                'external_url' => 'https://drive.google.com/file/d/1_wyDL-rZPcbEf5VmfM-wtfXLaEN6BRLL/view?usp=drive_link',
+                'external_url' => null,
             ],
             [
+                'slug' => 'code-mixing-phenomenon-social-media-x',
                 'title' => 'Code-Mixing Phenomenon on Social Media X',
                 'publication_type' => 'essay',
                 'publisher' => 'Academic Essay — Universitas Brawijaya',
@@ -337,9 +344,10 @@ class PortfolioSeeder extends Seeder
                 'authors' => 'Wahyu Dwi Laksana Putri',
                 'doi_or_issn' => null,
                 'description' => 'Examining Indonesian-Korean (Hallyu Wave) code-mixing patterns among Gen Z users on Twitter/X and its influence on digital linguistic identity.',
+                'content' => "## Overview\n\nDigital communities surrounding the Korean Wave (*Hallyu*) on Twitter/X have accelerated everyday **Indonesian-Korean code-mixing** among Indonesian Gen Z users. This essay explores how lexical borrowing and hybrid phrasing function as social markers in online discourse.\n\n## Key Observations\n\n- **Lexical Patterns**: Frequent insertion of Korean honorifics, emotional expressions, and fandom terminology within Indonesian sentence structures.\n- **Community Identity**: Code-mixing acts as an in-group signal that reinforces belonging across fan spaces while reshaping informal digital Indonesian.\n- **Implications for NLP**: Highlights why Indonesian social media text analysis requires multilingual or code-switched tokenization strategies rather than strictly monolingual corpora.",
                 'published_date' => '2024',
                 'category' => 'Social Research',
-                'external_url' => 'https://drive.google.com/file/d/1obr5gPL_b9KKzpJMcPEus0NxiEVRNBnb/view?usp=drive_link',
+                'external_url' => null,
             ],
         ];
 
@@ -347,12 +355,14 @@ class PortfolioSeeder extends Seeder
             Writing::query()->updateOrCreate(
                 ['title' => $writing['title']],
                 [
+                    'slug' => $writing['slug'],
                     'publication_type' => $writing['publication_type'],
                     'publisher' => $writing['publisher'],
                     'publication_year' => $writing['publication_year'],
                     'authors' => $writing['authors'],
                     'doi_or_issn' => $writing['doi_or_issn'],
                     'description' => $writing['description'],
+                    'content' => $writing['content'],
                     'published_date' => $writing['published_date'],
                     'category' => $writing['category'],
                     'external_url' => $writing['external_url'],

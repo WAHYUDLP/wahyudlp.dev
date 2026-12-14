@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/portfolio', [PublicPortfolioController::class, 'index']);
 Route::get('/projects', [PublicPortfolioController::class, 'projects']);
 Route::get('/projects/{slug}', [PublicPortfolioController::class, 'showProject']);
+Route::get('/writings/{slug}', [PublicPortfolioController::class, 'showWriting']);
 
 // Admin Auth
 Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
@@ -44,6 +45,7 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::apiResource('experiences', ExperienceController::class)->except(['show']);
     Route::apiResource('certifications', CertificationController::class)->except(['show']);
     Route::apiResource('writings', WritingController::class)->except(['show']);
+    Route::post('/writings/{writing}', [WritingController::class, 'update']); // Supports multipart FormData PDF uploads
 
     Route::get('/settings', [SettingController::class, 'index']);
     Route::post('/settings', [SettingController::class, 'update']);

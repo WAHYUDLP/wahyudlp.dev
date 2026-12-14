@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
-import api from '../../api/client';
+import { Link } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import { BookOpen, ExternalLink, FileText, Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
+import api, { resolveMediaUrl } from '../../api/client';
 
 const PUBLICATION_TYPES = [
   { value: 'journal', label: 'Journal' },
@@ -15,7 +17,7 @@ const TYPE_LABEL_MAP = Object.fromEntries(PUBLICATION_TYPES.map((t) => [t.value,
 
 const EMPTY = {
   title: '',
-  publication_type: 'journal',
+  publication_type: 'essay',
   publisher: '',
   publication_year: String(new Date().getFullYear()),
   published_date: '',
@@ -24,12 +26,17 @@ const EMPTY = {
   category: '',
   external_url: '',
   description: '',
+  content: '',
   sort_order: 0,
 };
 
 export default function WritingsPage() {
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(EMPTY);
+  const [pdfFile, setPdfFile] = useState(null);
+  const [existingPdfUrl, setExistingPdfUrl] = useState(null);
+  const [removePdf, setRemovePdf] = useState(false);
+  const [previewMode, setPreviewMode] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -43,18 +50,41 @@ export default function WritingsPage() {
     load();
   }, []);
 
+  const resetForm = () => {
+    setForm(EMPTY);
+    setPdfFile(null);
+    setExistingPdfUrl(null);
+    setRemovePdf(false);
+    setPreviewMode(false);
+    setEditingId(null);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true);
     setError('');
     try {
-      if (editingId) {
-        await api.put(`/admin/writings/${editingId}`, form);
-      } else {
-        await api.post('/admin/writings', form);
+      const payload = new FormData();
+      Object.entries(form).forEach(([key, val]) => {
+        payload.append(key, val ?? '');
+      });
+      if (pdfFile) {
+        payload.append('pdf_file', pdfFile);
       }
-      setForm(EMPTY);
-      setEditingId(null);
+      if (removePdf) {
+        payload.append('remove_pdf', '1');
+      }
+
+      if (editingId) {
+        await api.post(`/admin/writings/${editingId}`, payload, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        });
+      } else {
+        await api.post('/admin/writings', payload, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        });
+      }
+      resetForm();
       await load();
     } catch (err) {
       const apiErrors = err.response?.data?.errors;
@@ -77,8 +107,14 @@ export default function WritingsPage() {
       category: item.category || '',
       external_url: item.external_url || '',
       description: item.description || '',
+      content: item.content || '',
       sort_order: item.sort_order ?? 0,
     });
+    setPdfFile(null);
+    setExistingPdfUrl(resolveMediaUrl(item.pdf_url || item.pdf_path));
+    setRemovePdf(false);
+    setPreviewMode(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleDelete = async (id) => {
@@ -196,11 +232,10 @@ export default function WritingsPage() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-medium">Publication / PDF URL *</label>
+            <label className="mb-1 block text-xs font-medium">External / Publisher URL (Optional)</label>
             <input
               type="url"
-              required
-              placeholder="https://ieeexplore.ieee.org/... or Google Drive / PDF link"
+              placeholder="https://ieeexplore.ieee.org/... or conference website (leave blank if hosted here)"
               value={form.external_url}
               onChange={(e) => setForm({ ...form, external_url: e.target.value })}
               className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
@@ -232,22 +267,120 @@ export default function WritingsPage() {
         </div>
 
         <div>
+          <label className="mb-1 block text-xs font-medium">Attach PDF File (Optional · Max 20 MB)</label>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line bg-paper px-3 py-2 text-xs font-medium hover:border-ink dark:border-line-dark dark:bg-ink dark:hover:border-paper">
+              <Upload className="h-3.5 w-3.5" />
+              <span>{pdfFile ? pdfFile.name : 'Choose PDF...'}</span>
+              <input
+                type="file"
+                accept="application/pdf"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0] || null;
+                  setPdfFile(f);
+                  if (f) setRemovePdf(false);
+                }}
+              />
+            </label>
+
+            {pdfFile && (
+              <button
+                type="button"
+                onClick={() => setPdfFile(null)}
+                className="inline-flex items-center gap-1 text-xs text-red-600 hover:underline"
+              >
+                <X className="h-3.5 w-3.5" /> Clear selected
+              </button>
+            )}
+
+            {existingPdfUrl && !removePdf && !pdfFile && (
+              <div className="flex items-center gap-3 text-xs">
+                <a
+                  href={existingPdfUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-accent hover:underline dark:text-accent-dark"
+                >
+                  <FileText className="h-3.5 w-3.5" /> Current PDF attached
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setRemovePdf(true)}
+                  className="text-red-600 hover:underline"
+                >
+                  Remove PDF
+                </button>
+              </div>
+            )}
+
+            {removePdf && (
+              <span className="text-xs text-amber-600 dark:text-amber-400">
+                Existing PDF will be removed on save.
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div>
           <label className="mb-1 block text-xs font-medium">Abstract / Summary *</label>
           <textarea
             required
             rows={2}
-            placeholder="Brief abstract or summary of this publication..."
+            placeholder="Brief abstract or summary shown on the portfolio card..."
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
           />
         </div>
 
+        <div>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-medium">
+              Full Essay / Article Content (Markdown · Optional)
+            </label>
+            <div className="inline-flex rounded-md border border-line bg-paper p-0.5 text-[11px] dark:border-line-dark dark:bg-ink">
+              <button
+                type="button"
+                onClick={() => setPreviewMode(false)}
+                className={`rounded px-2 py-0.5 font-medium ${!previewMode ? 'bg-accent text-white' : 'text-muted'}`}
+              >
+                Write
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode(true)}
+                className={`rounded px-2 py-0.5 font-medium ${previewMode ? 'bg-accent text-white' : 'text-muted'}`}
+              >
+                Preview
+              </button>
+            </div>
+          </div>
+
+          {previewMode ? (
+            <div className="markdown-body min-h-[160px] rounded-md border border-line bg-paper p-4 text-sm dark:border-line-dark dark:bg-ink">
+              {form.content ? (
+                <ReactMarkdown>{form.content}</ReactMarkdown>
+              ) : (
+                <p className="text-xs text-muted">Nothing to preview yet.</p>
+              )}
+            </div>
+          ) : (
+            <textarea
+              rows={7}
+              placeholder="## Overview&#10;&#10;Write your full essay, paper breakdown, or technical notes in Markdown..."
+              value={form.content}
+              onChange={(e) => setForm({ ...form, content: e.target.value })}
+              className="w-full rounded-md border border-line bg-paper px-3 py-2 font-mono text-xs leading-relaxed dark:border-line-dark dark:bg-ink"
+            />
+          )}
+        </div>
+
         <div className="flex justify-end gap-2">
           {editingId && (
             <button
               type="button"
-              onClick={() => { setEditingId(null); setForm(EMPTY); }}
+              onClick={resetForm}
               className="rounded-md border border-line px-3 py-2 text-xs dark:border-line-dark"
             >
               Cancel
@@ -286,15 +419,38 @@ export default function WritingsPage() {
               )}
             </div>
             <div className="flex shrink-0 items-start gap-1">
-              <a
-                href={item.external_url}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded border border-line p-2 text-muted hover:text-ink dark:border-line-dark"
-                title="Open link"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              {item.slug && (
+                <Link
+                  to={`/writings/${item.slug}`}
+                  target="_blank"
+                  className="rounded border border-line p-2 text-muted hover:text-ink dark:border-line-dark"
+                  title="Open reading page"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                </Link>
+              )}
+              {(item.pdf_url || item.pdf_path) && (
+                <a
+                  href={resolveMediaUrl(item.pdf_url || item.pdf_path)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded border border-line p-2 text-accent hover:border-accent dark:border-line-dark dark:text-accent-dark"
+                  title="Open uploaded PDF"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {item.external_url && (
+                <a
+                  href={item.external_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded border border-line p-2 text-muted hover:text-ink dark:border-line-dark"
+                  title="Open external link"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => handleEdit(item)}

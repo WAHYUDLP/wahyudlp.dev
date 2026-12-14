@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, BookOpen, ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, BookOpen, ChevronDown, ChevronUp, FileText, Search } from 'lucide-react';
 
 const INITIAL_VISIBLE = 4;
 
@@ -112,12 +113,14 @@ export default function WritingsSection({ writings = [] }) {
               <div className="space-y-4">
                 {visibleItems.map((item) => {
                   const meta = TYPE_META[item.publication_type] || TYPE_META.research;
+                  const targetPath = item.slug ? `/writings/${item.slug}` : null;
+                  const CardTag = targetPath ? Link : 'div';
+                  const cardProps = targetPath ? { to: targetPath } : {};
+
                   return (
-                    <a
+                    <CardTag
                       key={item.id || item.title}
-                      href={item.external_url}
-                      target="_blank"
-                      rel="noreferrer"
+                      {...cardProps}
                       className="group block rounded-xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-sm dark:border-line-dark dark:bg-ink-surface dark:hover:border-zinc-600"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -135,11 +138,13 @@ export default function WritingsSection({ writings = [] }) {
                           )}
                         </div>
 
-                        <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-muted transition-colors group-hover:text-accent dark:text-muted-dark dark:group-hover:text-accent-dark">
-                          <BookOpen className="h-3.5 w-3.5" />
-                          Read
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </span>
+                        {targetPath && (
+                          <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-muted transition-colors group-hover:text-accent dark:text-muted-dark dark:group-hover:text-accent-dark">
+                            <BookOpen className="h-3.5 w-3.5" />
+                            Read
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                          </span>
+                        )}
                       </div>
 
                       <h3 className="mt-3 font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-accent dark:text-paper dark:group-hover:text-accent-dark sm:text-xl">
@@ -160,9 +165,15 @@ export default function WritingsSection({ writings = [] }) {
                         <span className="rounded border border-line bg-paper px-2 py-0.5 dark:border-line-dark dark:bg-ink">
                           {item.category}
                         </span>
+                        {(item.pdf_url || item.pdf_path) && (
+                          <span className="inline-flex items-center gap-1 rounded border border-accent/30 bg-accent/10 px-2 py-0.5 text-accent dark:text-accent-dark">
+                            <FileText className="h-3 w-3" />
+                            PDF
+                          </span>
+                        )}
                         {item.doi_or_issn && <span>DOI/ISSN: {item.doi_or_issn}</span>}
                       </div>
-                    </a>
+                    </CardTag>
                   );
                 })}
 

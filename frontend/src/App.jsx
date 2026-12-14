@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
+import WritingDetailPage from './pages/WritingDetailPage';
 import LoginPage from './pages/admin/LoginPage';
 import ProtectedRoute from './components/admin/ProtectedRoute';
 import AdminLayout from './components/admin/AdminLayout';
@@ -19,6 +20,7 @@ export default function App() {
       {/* Public Portfolio */}
       <Route path="/" element={<HomePage />} />
       <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+      <Route path="/writings/:slug" element={<WritingDetailPage />} />
 
       {/* Admin Auth */}
       <Route path="/admin/login" element={<LoginPage />} />

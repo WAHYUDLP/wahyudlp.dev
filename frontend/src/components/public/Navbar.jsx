@@ -18,7 +18,6 @@ export default function Navbar({ settings }) {
   const location = useLocation();
   const isHome = location.pathname === '/';
 
-  const monogram = settings?.monogram || 'WD.';
   const isAvailable = settings?.is_available !== '0';
 
   return (
@@ -27,12 +26,10 @@ export default function Navbar({ settings }) {
         <div className="flex items-center gap-4">
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-ink dark:text-paper"
+            className="flex items-baseline font-display text-xl font-extrabold tracking-tight text-ink transition-opacity hover:opacity-80 dark:text-paper"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-ink font-mono text-xs font-bold text-paper dark:bg-accent dark:text-white">
-              {monogram.replace('.', '')}
-            </span>
-            <span className="hidden sm:inline">{settings?.short_name || 'Wahyu'}</span>
+            <span>{settings?.short_name || 'Wahyu'}</span>
+            <span className="text-accent">.</span>
           </Link>
 
           {isAvailable && (

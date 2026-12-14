@@ -104,4 +104,15 @@ class PublicPortfolioController extends Controller
             'data' => $project,
         ]);
     }
+
+    public function showWriting(string $slug): JsonResponse
+    {
+        $writing = Writing::query()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return response()->json([
+            'data' => $writing,
+        ]);
+    }
 }
