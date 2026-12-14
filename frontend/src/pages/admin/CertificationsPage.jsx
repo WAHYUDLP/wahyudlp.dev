@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Award, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import api from '../../api/client';
+import { useToast } from '../../context/ToastContext';
 
 const EMPTY = {
   name: '',
@@ -12,6 +13,7 @@ const EMPTY = {
 };
 
 export default function CertificationsPage() {
+  const { showSuccess, showError } = useToast();
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState(null);
@@ -32,6 +34,7 @@ export default function CertificationsPage() {
     setSaving(true);
     setError('');
     try {
+      const wasEditing = Boolean(editingId);
       if (editingId) {
         await api.put(`/admin/certifications/${editingId}`, form);
       } else {
@@ -40,9 +43,12 @@ export default function CertificationsPage() {
       setForm(EMPTY);
       setEditingId(null);
       await load();
+      showSuccess(wasEditing ? 'Certification updated successfully.' : 'Certification added successfully.');
     } catch (err) {
       const apiErrors = err.response?.data?.errors;
-      setError(apiErrors ? Object.values(apiErrors).flat().join(' ') : 'Failed to save certification.');
+      const msg = apiErrors ? Object.values(apiErrors).flat().join(' ') : 'Failed to save certification.';
+      setError(msg);
+      showError(msg);
     } finally {
       setSaving(false);
     }
@@ -64,6 +70,7 @@ export default function CertificationsPage() {
     if (!window.confirm('Delete this certification?')) return;
     await api.delete(`/admin/certifications/${id}`);
     setItems((prev) => prev.filter((c) => c.id !== id));
+    showSuccess('Certification deleted.', 'Deleted');
   };
 
   return (

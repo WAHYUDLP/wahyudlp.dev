@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { ArrowLeft, ArrowRight, Check, Film, ImagePlus, Plus, Star, Trash2, Upload, X } from 'lucide-react';
 import api, { resolveMediaUrl } from '../../api/client';
+import { useToast } from '../../context/ToastContext';
 import VideoPlayer from '../../components/public/VideoPlayer';
 
 const INITIAL_FORM = {
@@ -60,6 +61,7 @@ export default function ProjectFormPage() {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
+  const { showSuccess, showError } = useToast();
 
   const [form, setForm] = useState(INITIAL_FORM);
   const [availableSkills, setAvailableSkills] = useState([]);
@@ -206,20 +208,22 @@ export default function ProjectFormPage() {
       }
 
       if (!isEdit) {
+        showSuccess('Project created successfully.');
         navigate(`/admin/projects/${savedProject.id}/edit`, { replace: true });
       } else {
         setExistingVideoUrl(savedProject.video_url || null);
         setVideoFile(null);
         setCoverFile(null);
         setNotice('Project changes saved successfully.');
+        showSuccess('Project changes saved successfully.');
       }
     } catch (err) {
       const apiErrors = err.response?.data?.errors;
-      if (apiErrors) {
-        setError(Object.values(apiErrors).flat().join(' '));
-      } else {
-        setError(err.response?.data?.message || 'Failed to save project.');
-      }
+      const msg = apiErrors
+        ? Object.values(apiErrors).flat().join(' ')
+        : err.response?.data?.message || 'Failed to save project.';
+      setError(msg);
+      showError(msg);
     } finally {
       setSaving(false);
     }
@@ -241,9 +245,13 @@ export default function ProjectFormPage() {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       setGallery(data.media || []);
-      setNotice(`${files.length} gallery image(s) uploaded.`);
+      const msg = `${files.length} gallery image(s) uploaded.`;
+      setNotice(msg);
+      showSuccess(msg);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to upload gallery images.');
+      const msg = err.response?.data?.message || 'Failed to upload gallery images.';
+      setError(msg);
+      showError(msg);
     } finally {
       e.target.value = '';
     }

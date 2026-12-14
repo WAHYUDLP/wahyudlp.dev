@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { ShieldCheck, Upload } from 'lucide-react';
 import api, { resolveMediaUrl } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 
 export default function SettingsPage() {
   const { user, refreshUser } = useAuth();
+  const { showSuccess, showError } = useToast();
   const [form, setForm] = useState({});
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
@@ -89,6 +91,14 @@ export default function SettingsPage() {
       setPhotoFile(null);
       setCvFile(null);
       setNotice('Site settings updated successfully.');
+      showSuccess('Site settings updated successfully.');
+    } catch (err) {
+      const apiErrors = err.response?.data?.errors;
+      showError(
+        apiErrors
+          ? Object.values(apiErrors).flat().join(' ')
+          : err.response?.data?.message || 'Failed to update site settings.',
+      );
     } finally {
       setSaving(false);
     }
@@ -112,13 +122,14 @@ export default function SettingsPage() {
       await refreshUser();
       setAccountForm((prev) => ({ ...prev, current_password: '', new_password: '' }));
       setAccountMsg('Admin credentials saved successfully.');
+      showSuccess('Admin credentials saved successfully.');
     } catch (err) {
       const apiErrors = err.response?.data?.errors;
-      setAccountErr(
-        apiErrors
-          ? Object.values(apiErrors).flat().join(' ')
-          : err.response?.data?.message || 'Failed to update admin account.',
-      );
+      const msg = apiErrors
+        ? Object.values(apiErrors).flat().join(' ')
+        : err.response?.data?.message || 'Failed to update admin account.';
+      setAccountErr(msg);
+      showError(msg);
     } finally {
       setSavingAccount(false);
     }

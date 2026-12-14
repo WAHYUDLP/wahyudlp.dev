@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import api from '../../api/client';
+import { useToast } from '../../context/ToastContext';
 import { ICON_OPTIONS, SkillIcon } from '../../utils/iconRegistry';
 
 const EMPTY = { name: '', category: 'Web', icon_key: 'code', sort_order: 0 };
 const CATEGORIES = ['Web', 'Frontend', 'Backend', 'AI', 'Mobile', 'Infra', 'Database', 'Tools'];
 
 export default function SkillsPage() {
+  const { showSuccess, showError } = useToast();
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState(null);
@@ -25,6 +27,7 @@ export default function SkillsPage() {
     e.preventDefault();
     setSaving(true);
     try {
+      const wasEditing = Boolean(editingId);
       if (editingId) {
         await api.put(`/admin/skills/${editingId}`, form);
       } else {
@@ -33,6 +36,9 @@ export default function SkillsPage() {
       setForm(EMPTY);
       setEditingId(null);
       await load();
+      showSuccess(wasEditing ? 'Skill updated successfully.' : 'Skill added successfully.');
+    } catch (err) {
+      showError(err.response?.data?.message || 'Failed to save skill.');
     } finally {
       setSaving(false);
     }
@@ -52,6 +58,7 @@ export default function SkillsPage() {
     if (!window.confirm('Delete this skill/tech item?')) return;
     await api.delete(`/admin/skills/${id}`);
     setItems((prev) => prev.filter((s) => s.id !== id));
+    showSuccess('Skill deleted.', 'Deleted');
   };
 
   return (

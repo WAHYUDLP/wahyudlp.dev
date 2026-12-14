@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import api from '../../api/client';
+import { useToast } from '../../context/ToastContext';
 
 const EMPTY = { role: '', organization: '', period: '', description: '', sort_order: 0 };
 
 export default function ExperiencesPage() {
+  const { showSuccess, showError } = useToast();
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState(null);
@@ -23,6 +25,7 @@ export default function ExperiencesPage() {
     e.preventDefault();
     setSaving(true);
     try {
+      const wasEditing = Boolean(editingId);
       if (editingId) {
         await api.put(`/admin/experiences/${editingId}`, form);
       } else {
@@ -31,6 +34,9 @@ export default function ExperiencesPage() {
       setForm(EMPTY);
       setEditingId(null);
       await load();
+      showSuccess(wasEditing ? 'Experience updated successfully.' : 'Experience added successfully.');
+    } catch (err) {
+      showError(err.response?.data?.message || 'Failed to save experience.');
     } finally {
       setSaving(false);
     }
@@ -51,6 +57,7 @@ export default function ExperiencesPage() {
     if (!window.confirm('Delete this experience entry?')) return;
     await api.delete(`/admin/experiences/${id}`);
     setItems((prev) => prev.filter((x) => x.id !== id));
+    showSuccess('Experience deleted.', 'Deleted');
   };
 
   return (

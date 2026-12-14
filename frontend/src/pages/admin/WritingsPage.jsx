@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { BookOpen, ExternalLink, FileText, Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
 import api, { resolveMediaUrl } from '../../api/client';
+import { useToast } from '../../context/ToastContext';
 
 const PUBLICATION_TYPES = [
   { value: 'journal', label: 'Journal' },
@@ -31,6 +32,7 @@ const EMPTY = {
 };
 
 export default function WritingsPage() {
+  const { showSuccess, showError } = useToast();
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [pdfFile, setPdfFile] = useState(null);
@@ -75,6 +77,7 @@ export default function WritingsPage() {
         payload.append('remove_pdf', '1');
       }
 
+      const wasEditing = Boolean(editingId);
       if (editingId) {
         await api.post(`/admin/writings/${editingId}`, payload, {
           headers: { 'Content-Type': 'multipart/form-data' },
@@ -86,9 +89,12 @@ export default function WritingsPage() {
       }
       resetForm();
       await load();
+      showSuccess(wasEditing ? 'Publication updated successfully.' : 'Publication added successfully.');
     } catch (err) {
       const apiErrors = err.response?.data?.errors;
-      setError(apiErrors ? Object.values(apiErrors).flat().join(' ') : 'Failed to save publication.');
+      const msg = apiErrors ? Object.values(apiErrors).flat().join(' ') : 'Failed to save publication.';
+      setError(msg);
+      showError(msg);
     } finally {
       setSaving(false);
     }
@@ -121,6 +127,7 @@ export default function WritingsPage() {
     if (!window.confirm('Delete this publication?')) return;
     await api.delete(`/admin/writings/${id}`);
     setItems((prev) => prev.filter((x) => x.id !== id));
+    showSuccess('Publication deleted.', 'Deleted');
   };
 
   return (

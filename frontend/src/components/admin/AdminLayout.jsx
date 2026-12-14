@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { ToastProvider } from '../../context/ToastContext';
 
 const ADMIN_NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -47,6 +48,7 @@ export default function AdminLayout() {
     }`;
 
   return (
+    <ToastProvider>
     <div className="min-h-screen bg-paper text-ink dark:bg-ink dark:text-paper">
       <div className="flex min-h-screen items-start">
         {/* Sticky Desktop Sidebar */}
@@ -171,5 +173,6 @@ export default function AdminLayout() {
         </div>
       </div>
     </div>
+    </ToastProvider>
   );
 }
