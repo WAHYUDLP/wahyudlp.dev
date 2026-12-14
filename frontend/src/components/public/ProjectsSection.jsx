@@ -9,25 +9,37 @@ import SmartImage from '../common/SmartImage';
 
 const INITIAL_GRID_COUNT = 6;
 
+function parseCategories(raw) {
+  if (!raw) return [];
+  return String(raw)
+    .split(',')
+    .map((c) => c.trim())
+    .filter(Boolean);
+}
+
 export default function ProjectsSection({ projects = [] }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [showAll, setShowAll] = useState(false);
 
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
+    const unique = Array.from(
+      new Set(projects.flatMap((p) => parseCategories(p.category))),
+    );
     return ['All', ...unique];
   }, [projects]);
 
   const filtered = useMemo(() => {
     return projects.filter((project) => {
-      const matchCat = activeCategory === 'All' || project.category === activeCategory;
+      const projectCats = parseCategories(project.category);
+      const matchCat = activeCategory === 'All' || projectCats.includes(activeCategory);
       if (!matchCat) return false;
       if (!search.trim()) return true;
       const q = search.toLowerCase();
       return (
         project.title?.toLowerCase().includes(q) ||
         project.summary?.toLowerCase().includes(q) ||
+        projectCats.some((c) => c.toLowerCase().includes(q)) ||
         (project.tech_stack || []).some((t) => t.toLowerCase().includes(q))
       );
     });

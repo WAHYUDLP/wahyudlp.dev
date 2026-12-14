@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Check, Pencil, Plus, Trash2, X } from 'lucide-react';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 
@@ -9,8 +9,11 @@ export default function ExperiencesPage() {
   const { showSuccess, showError } = useToast();
   const [items, setItems] = useState([]);
   const [form, setForm] = useState(EMPTY);
-  const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
+
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState(EMPTY);
+  const [savingEdit, setSavingEdit] = useState(false);
 
   const load = async () => {
     const { data } = await api.get('/admin/experiences');
@@ -21,22 +24,16 @@ export default function ExperiencesPage() {
     load();
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleCreate = async (e) => {
     e.preventDefault();
     setSaving(true);
     try {
-      const wasEditing = Boolean(editingId);
-      if (editingId) {
-        await api.put(`/admin/experiences/${editingId}`, form);
-      } else {
-        await api.post('/admin/experiences', form);
-      }
+      await api.post('/admin/experiences', form);
       setForm(EMPTY);
-      setEditingId(null);
       await load();
-      showSuccess(wasEditing ? 'Experience updated successfully.' : 'Experience added successfully.');
+      showSuccess('Experience added successfully.');
     } catch (err) {
-      showError(err.response?.data?.message || 'Failed to save experience.');
+      showError(err.response?.data?.message || 'Failed to add experience.');
     } finally {
       setSaving(false);
     }
@@ -44,13 +41,28 @@ export default function ExperiencesPage() {
 
   const handleEdit = (item) => {
     setEditingId(item.id);
-    setForm({
-      role: item.role,
-      organization: item.organization,
-      period: item.period,
-      description: item.description,
+    setEditForm({
+      role: item.role || '',
+      organization: item.organization || '',
+      period: item.period || '',
+      description: item.description || '',
       sort_order: item.sort_order ?? 0,
     });
+  };
+
+  const handleUpdate = async (e) => {
+    e.preventDefault();
+    setSavingEdit(true);
+    try {
+      await api.put(`/admin/experiences/${editingId}`, editForm);
+      setEditingId(null);
+      await load();
+      showSuccess('Experience updated successfully.');
+    } catch (err) {
+      showError(err.response?.data?.message || 'Failed to update experience.');
+    } finally {
+      setSavingEdit(false);
+    }
   };
 
   const handleDelete = async (id) => {
@@ -68,7 +80,7 @@ export default function ExperiencesPage() {
       </div>
 
       <form
-        onSubmit={handleSubmit}
+        onSubmit={handleCreate}
         className="space-y-3 rounded-lg border border-line bg-surface p-5 dark:border-line-dark dark:bg-ink-surface"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -116,58 +128,134 @@ export default function ExperiencesPage() {
             className="w-24 rounded-md border border-line bg-paper px-3 py-1.5 text-sm dark:border-line-dark dark:bg-ink"
           />
           <div className="flex gap-2">
-            {editingId && (
-              <button
-                type="button"
-                onClick={() => { setEditingId(null); setForm(EMPTY); }}
-                className="rounded-md border border-line px-3 py-2 text-xs dark:border-line-dark"
-              >
-                Cancel
-              </button>
-            )}
             <button
               type="submit"
               disabled={saving}
               className="inline-flex items-center gap-1 rounded-md bg-accent px-4 py-2 text-xs font-semibold text-white hover:bg-accent-hover"
             >
               <Plus className="h-3.5 w-3.5" />
-              {editingId ? 'Update Experience' : 'Add Experience'}
+              Add Experience
             </button>
           </div>
         </div>
       </form>
 
       <div className="space-y-3">
-        {items.map((item) => (
-          <div
-            key={item.id}
-            className="flex flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-5 dark:border-line-dark dark:bg-ink-surface sm:flex-row"
-          >
-            <div>
-              <h3 className="font-display text-base font-bold">{item.role}</h3>
-              <p className="font-mono text-xs text-muted">
-                {item.organization} · {item.period}
-              </p>
-              <p className="mt-2 text-sm text-muted dark:text-muted-dark">{item.description}</p>
+        {items.map((item) =>
+          editingId === item.id ? (
+            <form
+              key={item.id}
+              onSubmit={handleUpdate}
+              className="space-y-3 rounded-lg border border-accent bg-surface p-5 ring-1 ring-accent/20 dark:bg-ink-surface"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent dark:text-accent-dark">
+                  Editing Experience
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setEditingId(null)}
+                  className="rounded p-1 text-muted hover:text-ink dark:hover:text-paper"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <input
+                  type="text"
+                  required
+                  placeholder="Role / Position"
+                  value={editForm.role}
+                  onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
+                  className="rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Organization"
+                  value={editForm.organization}
+                  onChange={(e) => setEditForm({ ...editForm, organization: e.target.value })}
+                  className="rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Period"
+                  value={editForm.period}
+                  onChange={(e) => setEditForm({ ...editForm, period: e.target.value })}
+                  className="rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+                />
+              </div>
+              <textarea
+                required
+                rows={3}
+                value={editForm.description}
+                onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
+                className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+              />
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted">Order:</span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={editForm.sort_order}
+                    onChange={(e) => setEditForm({ ...editForm, sort_order: Number(e.target.value) })}
+                    className="w-20 rounded-md border border-line bg-paper px-2.5 py-1 text-sm dark:border-line-dark dark:bg-ink"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingId(null)}
+                    className="rounded-md border border-line px-3 py-1.5 text-xs dark:border-line-dark"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingEdit}
+                    className="inline-flex items-center gap-1 rounded-md bg-accent px-4 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                    {savingEdit ? 'Saving...' : 'Save Changes'}
+                  </button>
+                </div>
+              </div>
+            </form>
+          ) : (
+            <div
+              key={item.id}
+              className="flex flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-5 dark:border-line-dark dark:bg-ink-surface sm:flex-row"
+            >
+              <div>
+                <h3 className="font-display text-base font-bold">{item.role}</h3>
+                <p className="font-mono text-xs text-muted">
+                  {item.organization} · {item.period}
+                </p>
+                <p className="mt-2 text-sm text-muted dark:text-muted-dark">{item.description}</p>
+              </div>
+              <div className="flex shrink-0 items-start gap-1">
+                <button
+                  type="button"
+                  onClick={() => handleEdit(item)}
+                  className="rounded border border-line p-2 text-muted hover:text-ink dark:border-line-dark"
+                  title="Edit inline"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(item.id)}
+                  className="rounded border border-line p-2 text-muted hover:text-red-600 dark:border-line-dark"
+                  title="Delete"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
-            <div className="flex shrink-0 items-start gap-1">
-              <button
-                type="button"
-                onClick={() => handleEdit(item)}
-                className="rounded border border-line p-2 text-muted hover:text-ink dark:border-line-dark"
-              >
-                <Pencil className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDelete(item.id)}
-                className="rounded border border-line p-2 text-muted hover:text-red-600 dark:border-line-dark"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        ))}
+          ),
+        )}
       </div>
     </div>
   );

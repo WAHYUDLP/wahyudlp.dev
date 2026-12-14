@@ -127,9 +127,18 @@ export default function ProjectDetailPage() {
 
         <header className="mt-5 border-b border-line pb-7 dark:border-line-dark">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted dark:text-muted-dark">
-            <span className="rounded border border-line bg-surface px-2.5 py-0.5 uppercase tracking-wider text-ink dark:border-line-dark dark:bg-ink-surface dark:text-paper">
-              {project.category}
-            </span>
+            {String(project.category || '')
+              .split(',')
+              .map((c) => c.trim())
+              .filter(Boolean)
+              .map((cat) => (
+                <span
+                  key={cat}
+                  className="rounded border border-line bg-surface px-2.5 py-0.5 uppercase tracking-wider text-ink dark:border-line-dark dark:bg-ink-surface dark:text-paper"
+                >
+                  {cat}
+                </span>
+              ))}
             {hasVideo && (
               <span className="inline-flex items-center gap-1 rounded bg-accent px-2.5 py-0.5 uppercase tracking-wider text-white">
                 <Film className="h-3 w-3" />

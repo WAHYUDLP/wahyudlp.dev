@@ -186,7 +186,7 @@ class ProjectController extends Controller
 
     private function validatePayload(Request $request, ?int $ignoreId = null): array
     {
-        $maxVideoKb = (int) env('MAX_VIDEO_UPLOAD_KB', 102400);
+        $maxVideoKb = (int) env('MAX_VIDEO_UPLOAD_KB', 51200);
 
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],

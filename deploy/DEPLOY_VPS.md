@@ -89,7 +89,7 @@ DB_PASSWORD=GANTI_PASSWORD_KUAT_ANDA
 FRONTEND_URL=https://domainkamu.com
 CORS_ALLOWED_ORIGINS=https://domainkamu.com,https://www.domainkamu.com
 SANCTUM_STATEFUL_DOMAINS=domainkamu.com,www.domainkamu.com
-MAX_VIDEO_UPLOAD_KB=102400
+MAX_VIDEO_UPLOAD_KB=51200
 
 ADMIN_EMAIL=admin@domainkamu.com
 ADMIN_PASSWORD=GANTI_PASSWORD_ADMIN_KUAT

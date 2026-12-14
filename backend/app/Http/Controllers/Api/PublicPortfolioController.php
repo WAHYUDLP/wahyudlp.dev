@@ -71,7 +71,13 @@ class PublicPortfolioController extends Controller
             ->orderByDesc('id');
 
         if ($request->filled('category') && $request->string('category')->toString() !== 'All') {
-            $query->where('category', $request->string('category')->toString());
+            $cat = trim($request->string('category')->toString());
+            $query->where(function ($q) use ($cat) {
+                $q->where('category', $cat)
+                    ->orWhere('category', 'like', $cat . ',%')
+                    ->orWhere('category', 'like', '%, ' . $cat)
+                    ->orWhere('category', 'like', '%, ' . $cat . ',%');
+            });
         }
 
         if ($request->boolean('featured')) {

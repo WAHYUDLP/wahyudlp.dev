@@ -219,9 +219,12 @@ export default function ProjectFormPage() {
       }
     } catch (err) {
       const apiErrors = err.response?.data?.errors;
-      const msg = apiErrors
-        ? Object.values(apiErrors).flat().join(' ')
-        : err.response?.data?.message || 'Failed to save project.';
+      const msg =
+        err.response?.status === 413
+          ? 'File exceeds the server upload limit (50 MB). Please compress the video or use Embed URL.'
+          : apiErrors
+            ? Object.values(apiErrors).flat().join(' ')
+            : err.response?.data?.message || 'Failed to save project.';
       setError(msg);
       showError(msg);
     } finally {
@@ -347,43 +350,68 @@ export default function ProjectFormPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-medium">Category</label>
-              <select
-                value={form.category}
-                onChange={(e) => handleChange('category', e.target.value)}
-                className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
-              >
-                {(CATEGORIES.includes(form.category) ? CATEGORIES : [form.category, ...CATEGORIES]).map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
+              <label className="mb-1.5 block text-xs font-medium">
+                Categories (Select 1 or more — e.g. AI &amp; ML + Web App)
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map((c) => {
+                  const selectedCats = String(form.category || '')
+                    .split(',')
+                    .map((x) => x.trim())
+                    .filter(Boolean);
+                  const active = selectedCats.includes(c);
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => {
+                        const next = active
+                          ? selectedCats.filter((x) => x !== c)
+                          : [...selectedCats, c];
+                        if (next.length === 0) return;
+                        handleChange('category', next.join(', '));
+                      }}
+                      className={`rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+                        active
+                          ? 'border-ink bg-ink text-paper dark:border-paper dark:bg-paper dark:text-ink'
+                          : 'border-line bg-paper text-muted hover:border-zinc-400 hover:text-ink dark:border-line-dark dark:bg-ink dark:text-muted-dark dark:hover:text-paper'
+                      }`}
+                    >
+                      {active ? '✓ ' : '+ '}
+                      {c}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div>
-              <label className="mb-1 block text-xs font-medium">Demo / Link Type</label>
-              <select
-                value={form.demo_type}
-                onChange={(e) => handleChange('demo_type', e.target.value)}
-                className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
-              >
-                {DEMO_TYPES.map((t) => (
-                  <option key={t.value} value={t.value}>{t.label}</option>
-                ))}
-              </select>
-            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium">Demo / Link Type</label>
+                <select
+                  value={form.demo_type}
+                  onChange={(e) => handleChange('demo_type', e.target.value)}
+                  className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+                >
+                  {DEMO_TYPES.map((t) => (
+                    <option key={t.value} value={t.value}>{t.label}</option>
+                  ))}
+                </select>
+              </div>
 
-            <div>
-              <label className="mb-1 block text-xs font-medium">Visibility Status</label>
-              <select
-                value={form.status}
-                onChange={(e) => handleChange('status', e.target.value)}
-                className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
-              >
-                <option value="published">Published (Visible on Site)</option>
-                <option value="draft">Draft (Hidden)</option>
-              </select>
+              <div>
+                <label className="mb-1 block text-xs font-medium">Visibility Status</label>
+                <select
+                  value={form.status}
+                  onChange={(e) => handleChange('status', e.target.value)}
+                  className="w-full rounded-md border border-line bg-paper px-3 py-2 text-sm dark:border-line-dark dark:bg-ink"
+                >
+                  <option value="published">Published (Visible on Site)</option>
+                  <option value="draft">Draft (Hidden)</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -599,14 +627,29 @@ export default function ProjectFormPage() {
             <div className="space-y-3">
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-line bg-paper px-4 py-2 text-xs font-semibold hover:border-zinc-400 dark:border-line-dark dark:bg-ink">
                 <Upload className="h-4 w-4" />
-                Select Video File (MP4 / WebM, max 100 MB)
+                Select Video File (MP4 / WebM, max 50 MB)
                 <input
                   type="file"
                   accept="video/mp4,video/webm"
-                  onChange={(e) => setVideoFile(e.target.files?.[0] || null)}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] || null;
+                    if (file && file.size > 50 * 1024 * 1024) {
+                      showError(
+                        `Selected video is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Maximum direct upload is 50 MB — please compress it or use Embed URL.`,
+                      );
+                      e.target.value = '';
+                      setVideoFile(null);
+                      return;
+                    }
+                    setVideoFile(file);
+                  }}
                   className="hidden"
                 />
               </label>
+
+              <p className="text-xs text-muted">
+                Maximum direct upload is 50 MB. For larger demos, switch to <strong>Embed URL</strong> (YouTube, Loom, or Google Drive).
+              </p>
 
               {videoFile && (
                 <p className="font-mono text-xs text-muted">
