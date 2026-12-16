@@ -12,7 +12,11 @@ class Experience extends Model
     protected $fillable = [
         'role',
         'organization',
+        'employment_type',
         'period',
+        'start_date',
+        'end_date',
+        'is_current',
         'description',
         'sort_order',
     ];
@@ -20,6 +24,7 @@ class Experience extends Model
     protected function casts(): array
     {
         return [
+            'is_current' => 'boolean',
             'sort_order' => 'integer',
         ];
     }

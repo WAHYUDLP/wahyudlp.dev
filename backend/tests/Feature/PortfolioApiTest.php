@@ -85,7 +85,7 @@ class PortfolioApiTest extends TestCase
         $response = $this->getJson('/api/portfolio')->assertOk();
         $this->assertCount(12, $response->json('projects'));
         $this->assertCount(34, $response->json('skills'));
-        $this->assertCount(7, $response->json('experiences'));
+        $this->assertCount(9, $response->json('experiences'));
         $this->assertCount(10, $response->json('certifications'));
         $this->assertCount(4, $response->json('writings'));
 

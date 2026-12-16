@@ -65,29 +65,40 @@ export default function ExperienceSection({ experiences = [], certifications = [
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {visibleExperiences.map((exp, idx) => (
-              <article
-                key={exp.id || exp.role}
-                className="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 transition-colors hover:border-zinc-400 dark:border-line-dark dark:bg-ink-surface dark:hover:border-zinc-600"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent dark:text-accent-dark">
-                      {String(idx + 1).padStart(2, '0')} // {exp.organization}
-                    </span>
-                    <span className="inline-flex w-fit rounded border border-line bg-paper px-2.5 py-0.5 font-mono text-[11px] text-muted dark:border-line-dark dark:bg-ink dark:text-muted-dark">
-                      {exp.period}
-                    </span>
+            {visibleExperiences.map((exp, idx) => {
+              const isPresent = Boolean(exp.is_current) || /present/i.test(exp.period || '');
+              return (
+                <article
+                  key={exp.id || exp.role}
+                  className="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 transition-colors hover:border-zinc-400 dark:border-line-dark dark:bg-ink-surface dark:hover:border-zinc-600"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent dark:text-accent-dark">
+                        {String(idx + 1).padStart(2, '0')} // {exp.organization}
+                      </span>
+                      <span className="inline-flex w-fit items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-0.5 font-mono text-[11px] text-muted dark:border-line-dark dark:bg-ink dark:text-muted-dark">
+                        {isPresent && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
+                        {exp.period}
+                      </span>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                      <h4 className="font-display text-lg font-bold text-ink dark:text-paper sm:text-xl">
+                        {exp.role}
+                      </h4>
+                      {exp.employment_type && (
+                        <span className="rounded border border-line bg-paper px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted dark:border-line-dark dark:bg-ink dark:text-muted-dark">
+                          {exp.employment_type}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-muted dark:text-muted-dark">
+                      {exp.description}
+                    </p>
                   </div>
-                  <h4 className="mt-2.5 font-display text-lg font-bold text-ink dark:text-paper sm:text-xl">
-                    {exp.role}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-muted dark:text-muted-dark">
-                    {exp.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
 
           {hasMoreExp && (
